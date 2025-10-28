@@ -6,6 +6,7 @@
   const answer = document.getElementById('answer')
   const cw1_one = document.getElementById('cw1_one')
   const select = document.getElementById('select')
+  const cw1_post = document.getElementById('cw1_post')
 
   example.addEventListener("click", function () {
     fetch('https://jsonplaceholder.typicode.com/posts')
@@ -48,6 +49,29 @@
         answer.innerHTML = "<ul><li>" + data.title + "<br>" + data.body + "</li></ul>";
       })
       }, 500);
+  })
+  cw1_post.addEventListener("click", function () {
+    const postData = {
+      title: 'example title',
+      body: 'example body example body example body',
+      userId: 1
+    };
+    answer.textContent = "Processing...";
+    setTimeout(() => {
+      fetch('https://jsonplaceholder.typicode.com/posts', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(postData)
+      })
+      .then(response => response.json())
+      .then(data => {
+        console.log(data);
+        answer.innerHTML = "Dodano nowy post o ID = " + data.id;
+      }
+      ), 500;
+    });
   })
 
   cw2.addEventListener("click", function () {
