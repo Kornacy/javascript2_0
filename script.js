@@ -15,12 +15,20 @@
   })
 
   cw1.addEventListener("click", function () {
-    fetch('https://jsonplaceholder.typicode.com/posts')
+    answer.textContent = "Loading...";
+    setTimeout(() => {  
+    fetch('https://jsonplaceholder.typicode.com/posts', {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    })
       .then(response => response.json())
       .then(array => {
         console.log(array)
         answer.innerHTML = "<ul>" + array.map(item => `<li>${item.title}<br>${item.body}</li>`).join('') + "</ul>";
       })
+      }, 500);
   })
 
   cw2.addEventListener("click", function () {
