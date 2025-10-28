@@ -15,7 +15,12 @@
   })
 
   cw1.addEventListener("click", function () {
-    //TODO
+    fetch('https://jsonplaceholder.typicode.com/posts')
+      .then(response => response.json())
+      .then(array => {
+        console.log(array)
+        answer.innerHTML = "<ul>" + array.map(item => `<li>${item.title}<br>${item.body}</li>`).join('') + "</ul>";
+      })
   })
 
   cw2.addEventListener("click", function () {
